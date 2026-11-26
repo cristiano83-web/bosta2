@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jogos Geopolíticos — crisciano83-web</title>
+<meta name="description" content="Dois jogos de decisões geopolíticas em português, feitos em HTML, CSS e JavaScript puro.">
+<style>
+  :root{
+    --bg:#080d13;
+    --painel:#0f1720;
+    --borda:#223547;
+    --texto:#dce8f2;
+    --muted:#7f96ab;
+    --ciano:#49d4e8;
+    --amarelo:#fbbf24;
+    --verde:#4ade80;
+    --vermelho:#ef4444;
+    --branco:#f5f9fc;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;min-height:100vh;color:var(--texto);font-family:Inter,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6;
+    background:
+      radial-gradient(1000px 560px at 82% -8%,rgba(73,212,232,.12),transparent 62%),
+      radial-gradient(850px 520px at 5% 105%,rgba(239,68,68,.10),transparent 60%),
+      var(--bg);
+  }
+  body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:99;
+    background:repeating-linear-gradient(to bottom,rgba(255,255,255,.018) 0 1px,transparent 1px 4px);opacity:.55;
+  }
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  header{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:20px 0;border-bottom:1px solid rgba(34,53,71,.8);
+  }
+  .marca{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.04em;color:var(--branco)}
+  .marca .brilho{width:10px;height:10px;border-radius:50%;background:var(--ciano);box-shadow:0 0 16px var(--ciano)}
+  .marca small{display:block;font-weight:500;font-size:11px;color:var(--muted);letter-spacing:.18em;text-transform:uppercase}
+  .header-links{display:flex;gap:18px;font-size:13px;color:var(--muted)}
+  .header-links a:hover{color:var(--ciano)}
+  .hero{padding:82px 0 54px;text-align:center}
+  .selo{
+    display:inline-flex;align-items:center;gap:9px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--amarelo);border:1px solid rgba(251,191,36,.35);border-radius:999px;padding:6px 14px;background:rgba(251,191,36,.06);
+  }
+  .selo .ponto{width:7px;height:7px;border-radius:50%;background:var(--vermelho);box-shadow:0 0 12px var(--vermelho);animation:pisca 1.4s infinite}
+  @keyframes pisca{50%{opacity:.25}}
+  h1{font-size:clamp(38px,7vw,68px);line-height:1.05;letter-spacing:-.035em;margin:24px 0 14px;color:var(--branco)}
+  h1 span{color:var(--ciano)}
+  .lead{max-width:640px;margin:0 auto;color:var(--muted);font-size:clamp(15px,2vw,18px)}
+  .acoes{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:32px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;
+    border-radius:9px;padding:13px 22px;font-size:14px;font-weight:700;letter-spacing:.02em;transition:.18s;
+  }
+  .btn-primary{background:linear-gradient(135deg,var(--ciano),#2ba7bd);color:#04141a;box-shadow:0 10px 28px rgba(73,212,232,.18)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(73,212,232,.28)}
+  .btn-ghost{border:1px solid var(--borda);color:var(--texto);background:rgba(15,23,32,.7)}
+  .btn-ghost:hover{border-color:var(--ciano);color:var(--ciano)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;padding:10px 0 70px}
+  .card{
+    position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(19,30,41,.96),rgba(10,16,23,.96));
+    border:1px solid var(--borda);border-radius:16px;padding:30px;box-shadow:0 24px 70px rgba(0,0,0,.4);
+    display:flex;flex-direction:column;gap:14px;transition:.2s;
+  }
+  .card:hover{transform:translateY(-4px);border-color:#3b5a74}
+  .card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px}
+  .card.um::before{background:linear-gradient(90deg,var(--ciano),var(--amarelo),var(--vermelho))}
+  .card.dois::before{background:linear-gradient(90deg,var(--verde),var(--amarelo),var(--vermelho))}
+  .num{font-family:"SFMono-Regular",Consolas,monospace;font-size:12px;color:var(--muted);letter-spacing:.2em}
+  .card h2{font-size:clamp(23px,3vw,30px);line-height:1.15;margin:0;color:var(--branco)}
+  .card h2 em{font-style:normal;color:var(--amarelo)}
+  .card p{margin:0;color:var(--muted);font-size:14.5px}
+  .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:8px}
+  .tag{font-size:11px;letter-spacing:.05em;border:1px solid var(--borda);border-radius:999px;padding:4px 10px;color:#bdd3e3;background:rgba(73,212,232,.04)}
+  .card .btn{align-self:flex-start;margin-top:6px}
+  .section-titulo{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 22px;text-align:center}
+  .info{border-top:1px solid rgba(34,53,71,.8);padding:44px 0 60px}
+  .info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+  .info-item{border:1px solid var(--borda);border-radius:12px;padding:20px;background:rgba(15,23,32,.55)}
+  .info-item strong{display:block;color:var(--branco);font-size:15px;margin-bottom:6px}
+  .info-item span{font-size:13.5px;color:var(--muted)}
+  footer{border-top:1px solid rgba(34,53,71,.8);padding:24px 0 40px;color:var(--muted);font-size:12.5px;text-align:center}
+  footer a{color:var(--ciano);text-decoration:none}
+  @media(max-width:640px){
+    .header-links{display:none}
+    .hero{padding:56px 0 36px}
+    .card{padding:24px}
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="marca">
+        <span class="brilho"></span>
+        <span>Jogos Geopolíticos<small>crisciano83-web</small></span>
+      </div>
+      <nav class="header-links" aria-label="Navegação">
+        <a href="#jogos">Jogos</a>
+        <a href="#sobre">Sobre</a>
+        <a href="https://github.com/crisciano83-web/jogos-geopoliticos">Código no GitHub ↗</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <span class="selo"><span class="ponto"></span> Sala de situação aberta</span>
+        <h1>Decisões difíceis.<br><span>Consequências reais.</span></h1>
+        <p class="lead">Dois jogos de estratégia e narrativa em português. Sem instalação, sem contas, sem internet — apenas escolhas, indicadores e o próximo dossiê na sua mesa.</p>
+        <div class="acoes">
+          <a class="btn btn-primary" href="presidente/">Jogar Presidente →</a>
+          <a class="btn btn-ghost" href="guerra/">Jogar Israel × Palestina</a>
+        </div>
+      </section>
+
+      <p class="section-titulo" id="jogos">Escolha sua crise</p>
+      <section class="grid" aria-label="Lista de jogos">
+        <article class="card um">
+          <span class="num">DOSSIÊ 01</span>
+          <h2>Presidente: <em>A Última Linha</em></h2>
+          <p>Você assume a República Federal de Aurora com 11 dossiês na mesa. Gerencie aprovação, economia, defesa, diplomacia e estabilidade sem deixar a tensão global chegar a 100. Cada escolha desbloqueia crises diferentes e leva a um dos mais de uma dezena de finais possíveis.</p>
+          <div class="tags">
+            <span class="tag">Narrativa</span><span class="tag">6 indicadores</span>
+            <span class="tag">Finais múltiplos</span><span class="tag">Salvamento automático</span>
+          </div>
+          <a class="btn btn-primary" href="presidente/">Assumir o cargo →</a>
+        </article>
+
+        <article class="card dois">
+          <span class="num">DOSSIÊ 02</span>
+          <h2>Israel × Palestina: <em>Estratégia e Paz</em></h2>
+          <p>Jogo de estratégia em turnos com tema geopolítico real. Escolha um lado, responda perguntas para ativar poderes e tente chegar a um cessar-fogo protegendo a população civil. Simulação ficcional e neutra, com temas disputados apresentados com atribuição.</p>
+          <div class="tags">
+            <span class="tag">Turnos</span><span class="tag">8 poderes</span>
+            <span class="tag">Perguntas</span><span class="tag">Mapa interativo</span>
+          </div>
+          <a class="btn btn-primary" href="guerra/">Assumir a coordenação →</a>
+        </article>
+      </section>
+
+      <section class="info" id="sobre">
+        <p class="section-titulo">Como funcionam</p>
+        <div class="info-grid">
+          <div class="info-item"><strong>Abrir e jogar</strong><span>Escolha um dos jogos acima. Tudo roda direto no navegador, em computador ou celular.</span></div>
+          <div class="info-item"><strong>Sem dependências</strong><span>HTML, CSS e JavaScript puro. Nenhuma biblioteca, servidor ou conexão necessária.</span></div>
+          <div class="info-item"><strong>Código aberto</strong><span>Os arquivos estão no repositório público. Abra uma issue para sugerir uma crise ou final novo.</span></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Feito em HTML, CSS e JavaScript puro · <a href="https://github.com/crisciano83-web/jogos-geopoliticos">github.com/crisciano83-web/jogos-geopoliticos</a>
+    </footer>
+  </div>
+</body>
+</html>
